@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.min.js"></script>
+    <style>
+        html, body  {
+            height: 100%
+        }
+        body {
+            display: grid;
+            place-items: center;
+        }
+        .text-red{
+            color: red;
+        }
+        .text-green {
+            color: green;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="app">
+        <button v-bind:class="buttonClasses">
+            Click Me
+        </button>
+        <button :class="buttonClasses">
+            Glow
+        </button>
+    </div>
+    <script>
+        Vue.createApp({
+            //we add single source of truth
+            data(){ //addd adata method that returns an object
+                return {
+                    buttonClasses: 'text-green'
+                }; //vbind onnects this to class
+            }
+        }       
+        ).mount('#app');
+    </script>
+</body>
+</html>

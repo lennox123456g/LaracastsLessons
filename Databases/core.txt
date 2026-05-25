@@ -1,0 +1,44 @@
+// MY CODE from mysql by JEEREY
+    //adding foreign key 
+    $table-> foreign('post_id')
+          -> references('id')
+          ->('posts')
+          -> onDelete('cascade'); //cascade and delete all comments associated with it 
+    
+
+          //right join ,oN conditioj that there is no match , what should i do 
+
+          //inner join disared it entiely, i no match dont show
+          //left  join favors the left side o the join keyword which is store and right side o the join key word always give me that tab;e
+          //right join favors the right side which is adress table , even if there is no match
+
+          //inner join and join aret  teh same and onkly return matches
+          //lefts join is I want records on the left of the join keyword no matter what and try to join the matching table on the left ehere you cant do null
+          //lefts join is I want records on the right of the join keyword no matter what and try to join the matching table on the keft where you cant do  null
+
+          //we use subqueries when tjhe specific table we want is a aeign key 
+          //with can be used to always load something in a request when retrieving data 
+
+          //EAGER LOADING 
+
+          //Many to many relationship 
+          //we have a linking table made of the primary keys of the both tables being linked together  
+
+
+          //a post o an id 3 has a tag o an id1
+
+          //some poeple domt want primary keys for pivot tables, but its good because some time sthe 
+          //tables grow bigge r and might need it so he keeps it 
+
+
+          //Uniqueness ensures that ields are not 
+          //redone by mistake, eg by a user 
+
+          //indexes
+
+          //If a query is slow , use indexes tio retrive the resuts 
+
+          //check type i its all or ref
+
+          //for mysql, when you create a pivot table , indexes are provided automaticaly, even postgres does that 
+          // but in laravel you might want to be explicit 

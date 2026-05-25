@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <p>
+            <input type="text" v-model="greeting">
+            <!-- 
+            v-model binds  value input to whatver is  put
+            and listens to the value you type ad updates the underlying value  via Vues reactivity-->
+        </p>
+        <p>
+            {{greeting}} ({{ greeting.length}})
+        </p>
+    </div>
+    <script>
+        Vue.createApp({
+        //mounting vue to the page 
+        //vue has access to the element and its childern
+            data() {
+                return {
+                    greeting: 'Hello world'
+                };
+            },
+            mounted (){ //mount method
+                setTimeout( ()=> {
+                    this.greeting = 'changed'
+                }, 3000)
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
